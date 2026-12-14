@@ -1,0 +1,13 @@
+{
+  "name": "Танилцуулга боловсруулах технологи · 7-р анги",
+  "short_name": "Танилцуулга 7",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070d2b",
+  "theme_color": "#070d2b",
+  "lang": "mn",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

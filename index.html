@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#070d2b">
+<title>Танилцуулга боловсруулах технологи · 7-р анги</title>
+<style>
+:root{--bg:#070d2b;--blue:#4fb3ff;--yel:#f5b93a;--pink:#ff6fb0;--green:#3ddc97;--red:#ff5d6c;--text:#eaf0ff;--muted:#9fb0d9}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);min-height:100vh;
+background:radial-gradient(1200px 600px at 15% -10%,#1b2a7a66,transparent),radial-gradient(900px 500px at 110% 25%,#6a1b7a44,transparent),var(--bg);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+background-image:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 30%,#fff,transparent),radial-gradient(1px 1px at 80% 60%,#fff,transparent),radial-gradient(1px 1px at 90% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 90%,#fff,transparent),radial-gradient(1px 1px at 70% 85%,#fff,transparent)}
+.top{position:sticky;top:0;z-index:20;background:#070d2bd9;backdrop-filter:blur(8px);padding:10px 16px 8px;border-bottom:1px solid #ffffff12}
+.toprow{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;max-width:860px;margin:0 auto 6px}
+.bar{height:8px;background:#ffffff1a;border-radius:9px;max-width:860px;margin:0 auto}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--yel),var(--pink));border-radius:9px;transition:width .4s}
+.code{display:flex;gap:4px;justify-content:center;margin-top:8px}
+.code span{width:22px;height:26px;border:1px solid #ffffff30;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#ffffff40}
+.code span.on{border-color:var(--yel);color:var(--yel);box-shadow:0 0 8px #f5b93a66}
+.code span.miss{border-color:var(--muted);color:var(--muted)}
+.code span.gap{width:8px;border:none}
+.code span.pop{animation:pop .6s}
+@keyframes pop{50%{transform:scale(1.6)}}
+main{max-width:860px;margin:0 auto;padding:18px 16px 120px;position:relative}
+.card{background:linear-gradient(180deg,#101a4a,#0a1236);border:2px solid var(--blue);border-radius:20px;padding:20px;box-shadow:0 0 28px #4fb3ff22;animation:fade .35s}
+.card.y{border-color:var(--yel);box-shadow:0 0 28px #f5b93a22}.card.p{border-color:var(--pink);box-shadow:0 0 28px #ff6fb022}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:clamp(26px,6vw,40px);margin:6px 0 8px;text-align:center}
+h2{margin:6px 0 4px;font-size:22px}
+h3.q{font-size:18px;margin:16px 0 8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--yel);background:#f5b93a1f;padding:4px 10px;border-radius:99px}
+.learn{background:#ffffff0d;border-left:4px solid var(--yel);padding:12px 14px;border-radius:10px;margin:12px 0;line-height:1.6}
+.learn b{color:var(--yel)}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:12px;border:2px solid #ffffff22;background:#ffffff08;color:var(--text);font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover{border-color:#ffffff55}
+.opt.sel{border-color:var(--blue);background:#4fb3ff22}
+.opt.ok{border-color:var(--green);background:#3ddc9722}.opt.bad{border-color:var(--red);background:#ff5d6c22}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{padding:12px 20px;border-radius:12px;border:none;font-weight:800;font-size:16px;cursor:pointer;background:var(--blue);color:#06123a;font-family:inherit}
+.btn.y{background:var(--yel)}.btn.p{background:var(--pink)}
+.btn.ghost{background:transparent;color:var(--text);border:2px solid #ffffff33}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#070d2be6;backdrop-filter:blur(8px);border-top:1px solid #ffffff14}
+.nav div{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;padding:12px 16px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;display:none;line-height:1.5}
+.fb.show{display:block}.fb.ok{background:#3ddc9722;border:1px solid var(--green)}.fb.bad{background:#ff5d6c22;border:1px solid var(--red)}
+input.txt{width:100%;padding:12px 14px;font-size:17px;border-radius:12px;border:2px solid #ffffff33;background:#ffffff0d;color:var(--text);font-family:inherit}
+input.txt:focus{outline:none;border-color:var(--blue)}
+input.short{width:120px;display:inline-block;text-align:center;font-weight:800}
+.chip{display:inline-block;padding:10px 12px;margin:5px;border-radius:12px;background:#1b2766;border:2px solid #ffffff2a;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:15px;position:relative}
+.chip.sel{border-color:var(--yel);box-shadow:0 0 10px #f5b93a66}
+.chip.drag{z-index:50;opacity:.92;cursor:grabbing;box-shadow:0 8px 20px #0008}
+.pool{min-height:60px;border-radius:14px;padding:6px;background:#ffffff08;border:2px dashed #ffffff20}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bin{min-height:130px;border:2px dashed #ffffff40;border-radius:14px;padding:8px}
+.bin h4{margin:4px 6px 6px;font-size:15px}
+.bin.b0{border-color:#4fb3ff88}.bin.b1{border-color:#ff6fb088}
+.hint{color:var(--muted);font-size:14px;margin:4px 0}
+.seq{counter-reset:s;min-height:60px;border-radius:14px;padding:6px;background:#4fb3ff0f;border:2px dashed #4fb3ff55;margin-bottom:10px}
+.seq .chip{display:block;cursor:pointer}
+.seq .chip:before{counter-increment:s;content:counter(s)". ";color:var(--yel);font-weight:800}
+.mcol .chip{display:block;cursor:pointer;margin:6px 0}
+.tf{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff14}
+.tf .b{display:flex;gap:6px;flex-shrink:0}
+.tf .opt{width:auto;margin:0;padding:8px 12px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.tile{border:2px solid var(--blue);border-radius:16px;padding:12px 6px;text-align:center;background:#0b1440}
+.tile b{display:block;font-size:clamp(28px,7vw,44px);color:var(--blue)}
+.tile.y{border-color:var(--yel)}.tile.y b{color:var(--yel)}.tile.p{border-color:var(--pink)}.tile.p b{color:var(--pink)}
+.tile span{font-size:13px;color:var(--muted)}
+.mini{aspect-ratio:16/9;border-radius:8px;padding:8%;overflow:hidden;text-align:left;line-height:1.2}
+.prev{aspect-ratio:16/9;border-radius:12px;padding:5% 6%;overflow:hidden;container-type:inline-size;margin:10px 0;border:2px solid #ffffff22}
+.prev h5{margin:0 0 3cqw;font-size:5.5cqw}
+.prev ul{margin:0;padding-left:4cqw}
+.ctrl{margin:10px 0}.ctrl label{display:block;font-weight:700;margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pills .opt{width:auto;margin:0;padding:8px 12px;font-size:14px}
+.big{font-size:clamp(48px,14vw,84px);font-weight:900;text-align:center;line-height:1;background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.center{text-align:center}
+ul.list{line-height:1.8;padding-left:22px}
+.qz{padding:12px 0;border-bottom:1px solid #ffffff14}
+.qz p{font-weight:700;margin:4px 0}
+.link{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px;font-family:inherit}
+.modal{position:fixed;inset:0;background:#000a;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modal .card{max-height:85vh;overflow:auto;width:100%;max-width:640px}
+#cert{display:none;margin-top:18px}
+.certbox{background:#fffdf5;color:#1a2050;border:10px double #d4a017;border-radius:16px;padding:28px 20px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.certbox h2{font-size:30px;letter-spacing:2px;color:#b8860b;margin:4px 0}
+.certbox .nm{font-size:28px;font-weight:900;border-bottom:2px solid #d4a017;display:inline-block;padding:4px 20px;margin:10px 0}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.tf{flex-direction:column;align-items:flex-start}.code span{width:18px;height:22px;font-size:11px}}
+@media print{body{background:#fff}body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;left:0;top:0;width:100%;display:block!important}body:before{display:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="toprow"><span id="pg">1 / 18</span><span id="sc">⭐ 0 / 146</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="code" id="code"></div>
+</div>
+<main id="main"></main>
+<div class="nav"><div><button class="btn ghost" id="prev">← Өмнөх</button><button class="btn" id="next">Дараах →</button></div></div>
+
+<div class="modal" id="tmodal"><div class="card y">
+  <h2>👩‍🏫 Багшид зориулсан хэсэг</h2>
+  <div id="tbody"><p class="hint">ПИН код оруулна уу.</p>
+  <input class="txt short" id="pin" type="password" inputmode="numeric" maxlength="4">
+  <div class="row"><button class="btn y" id="pinok">Нээх</button><button class="btn ghost" id="tclose">Хаах</button></div></div>
+</div></div>
+
+<script>
+const KEY='tanilcuulga7_v1';
+const CODE='ШИЛДЭГИЛТГЭГЧ';
+const TOTAL=18;
+const TASKS=[
+{n:1,type:'mcq',pts:8,title:'Танилцуулга гэж юу вэ?',
+ learn:'<b>Танилцуулга</b> (presentation) нь санаа, мэдээллийг <b>слайдаар</b> дамжуулан үзэгчдэд ойлгомжтой, сонирхолтой хүргэх баримт бичиг юм. Слайд бүр нэг гол санааг агуулдаг. Илтгэгч ярьж, слайд түүнийг нь дэмжинэ.',
+ q:'Танилцуулга гэж юу вэ?',
+ opts:['Мэдээллийг слайдаар дамжуулан үзэгчдэд хүргэх баримт бичиг','Тоо бодож тооцоо хийх хүснэгт','Зураг засварлах программ','Интернэтээс мэдээлэл хайх систем'],a:0,
+ ans:'Мэдээллийг слайдаар дамжуулан үзэгчдэд хүргэх баримт бичиг'},
+{n:2,type:'multi',pts:8,title:'Танилцуулгын программууд',
+ learn:'Танилцуулга хийх түгээмэл программууд: <b>Microsoft PowerPoint</b>, <b>Google Slides</b> (интернэт хөтөч дээр), <b>LibreOffice Impress</b> (үнэгүй), <b>Apple Keynote</b>. Excel нь хүснэгт, Paint нь зураг зурах программ.',
+ q:'Танилцуулга хийх программуудыг БҮГДИЙГ нь сонго.',
+ opts:['Microsoft PowerPoint','Microsoft Excel','Google Slides','Paint','LibreOffice Impress','Apple Keynote'],a:[0,2,4,5],
+ ans:'PowerPoint, Google Slides, LibreOffice Impress, Keynote'},
+{n:3,type:'match',pts:8,title:'Слайдын элементүүд',
+ learn:'Слайд дээр <b>гарчиг, текст, зураг, хүснэгт, график, видео</b> зэрэг элемент байрлуулж болно. Ихэнхийг нь <b>Insert</b> (Оруулах) табаас нэмнэ.',
+ q:'Элемент бүрийг хэрэглээтэй нь тааруул. Зүүн талаас нэгийг, баруун талаас нэгийг дарна.',
+ pairs:[['Гарчиг','Слайдын гол санааг нэрлэнэ'],['Зураг','Санааг нүдэнд харагдахуйц тайлбарлана'],['Хүснэгт','Мэдээллийг мөр, баганаар цэгцэлнэ'],['График','Тоон өгөгдлийг харьцуулж харуулна'],['Видео','Хөдөлгөөнт дүрс, дуу үзүүлнэ']],
+ ans:'Гарчиг → гол санаа; Зураг → харааны тайлбар; Хүснэгт → мөр, багана; График → тоон харьцуулалт; Видео → хөдөлгөөнт дүрс, дуу'},
+{n:4,type:'fill',pts:8,title:'PowerPoint-ийн цонх',
+ learn:'PowerPoint-ийн цонх: дээд талд <b>цэсийн тууз</b> (Ribbon: Home, Insert, Design…), зүүн талд <b>слайдын жагсаалт</b>, голд <b>засварлах талбар</b>, доор <b>тэмдэглэлийн хэсэг</b> (Notes). Шинэ слайдыг <b>Home → New Slide</b> эсвэл <b>Ctrl + M</b> товчлолоор нэмнэ.',
+ q:'Шинэ слайд нэмэх товчлолыг нөхөж бич:',before:'Ctrl +',accept:['m','м'],
+ ans:'Ctrl + M'},
+{n:5,type:'tf',pts:8,title:'Бүдүүвч ба загвар',
+ learn:'<b>Layout (бүдүүвч)</b> нь нэг слайд дээрх гарчиг, текст, зургийн байрлалыг тогтооно. <b>Theme (загвар)</b> нь бүх слайдын өнгө, фонт, дэвсгэрийг нэг хэв маягт оруулна. Загварыг <b>Design</b> табаас сонгоно.',
+ q:'Өгүүлбэр бүр үнэн үү, худал уу?',
+ items:[['Layout нь слайд дээрх гарчиг, текст, зургийн байрлалыг тодорхойлно.',true],['Theme нь бүх слайдын өнгө, фонт, дэвсгэрийг нэг хэв маягт оруулна.',true],['Слайд бүрт өөр өөр фонт, өнгө хэрэглэх нь хамгийн зөв.',false],['Загварыг Design табаас сонгож болно.',true]],
+ ans:'Үнэн, Үнэн, Худал, Үнэн'},
+{n:6,type:'order',pts:8,title:'Танилцуулга бэлтгэх алхмууд',
+ learn:'Сайн танилцуулга төлөвлөгөөнөөс эхэлдэг: эхлээд <b>зорилгоо</b> тодорхойлж, <b>мэдээлэл</b> цуглуулна. Дараа нь <b>бүтцээ</b> төлөвлөж, слайдуудаа хийнэ. Төгсгөлд нь <b>дизайн</b> нэмж, илтгэлээ <b>давтаж</b> бэлдэнэ.',
+ q:'Алхмуудыг зөв дарааллаар нь дар.',
+ items:['Зорилго, сэдвээ тодорхойлох','Мэдээлэл цуглуулах','Бүтцээ төлөвлөх','Слайдуудаа үүсгэх','Дизайн, хөдөлгөөн нэмэх','Шалгаж, давтаж бэлдэх'],
+ ans:'Зорилго → Мэдээлэл → Бүтэц → Слайд үүсгэх → Дизайн → Давтах'},
+{n:7,type:'cat',pts:8,title:'Сайн ба муу слайд',
+ learn:'Сайн слайд: <b>нэг гол санаа</b>, <b>том фонт</b>, <b>тод ялгаатай өнгө</b>, сэдэвт тохирох зураг. Муу слайд: урт догол мөр, олон янзын фонт, уншигдахгүй өнгө, хэт олон хөдөлгөөн.',
+ q:'Карт бүрийг зөв хайрцаг руу чир (эсвэл картаа дараад хайрцгаа дар).',
+ bins:['👍 Сайн','👎 Муу'],
+ items:[['Слайд бүрт нэг гол санаа',0],['Бүтэн догол мөр хуулж тавих',1],['Том, уншигдахуйц фонт',0],['Слайд бүрт өөр фонт',1],['Дэвсгэр ба текст тод ялгаатай',0],['Цайвар шар дэвсгэр дээр цагаан текст',1],['Сэдэвт тохирох зураг',0],['Хэтэрхий олон хөдөлгөөн',1]],
+ ans:'Сайн: нэг санаа, том фонт, тод ялгаатай өнгө, тохирох зураг. Муу: урт догол мөр, олон фонт, цайвар өнгө, олон хөдөлгөөн'},
+{n:8,type:'mcq',pts:8,title:'6 × 6 дүрэм',
+ learn:'Слайдад хэт олон үг бичвэл үзэгчид уншиж амжихгүй. <b>6 × 6 дүрэм</b>: нэг слайдад <b>6-аас ихгүй мөр</b>, мөр бүрт <b>6 орчим үг</b>. Дэлгэрэнгүйг нь илтгэгч өөрөө ярина.',
+ q:'6 × 6 дүрмийн дагуу нэг слайдад хэдээс ихгүй мөр байх вэ?',
+ opts:['3','6','10','12'],a:1,ans:'6 мөр'},
+{n:9,type:'mcq',pts:8,title:'Аль слайд нь уншихад амар вэ?',grid:true,
+ learn:'Өнгөний <b>ялгарал</b> (contrast) чухал: бараан дэвсгэр дээр цайвар текст, эсвэл цайвар дэвсгэр дээр бараан текст. Текстийн хэмжээ <b>24pt-ээс багагүй</b> байх нь зүйтэй.',
+ q:'Аль слайд нь илүү зөв хийгдсэн бэ?',
+ opts:['<div class="mini" style="background:#f3f3f3;color:#f5e27a;font-size:9px"><b style="font-size:11px">Нарны аймаг</b><br>Нарны аймаг нь Нар болон түүнийг тойрон эргэдэг найман гараг, тэдгээрийн дагуулууд, астероид, сүүлт од зэрэг олон биетээс бүрддэг бөгөөд ойролцоогоор 4.6 тэрбум жилийн өмнө үүссэн гэж эрдэмтэд үздэг...</div><div class="center" style="margin-top:6px">А</div>',
+ '<div class="mini" style="background:#0b1a4a;color:#fff;font-size:13px"><b style="font-size:17px">Нарны аймаг</b><ul style="margin:6px 0;padding-left:18px"><li>Нар — төв од</li><li>8 гараг</li><li>4.6 тэрбум жил</li></ul></div><div class="center" style="margin-top:6px">Б</div>'],a:1,
+ ans:'Б — бараан дэвсгэр, цагаан том текст, цөөн мөр'},
+{n:10,type:'cat',pts:8,title:'Шилжилт ба хөдөлгөөн',
+ learn:'<b>Шилжилт</b> (Transitions таб) нь нэг слайдаас нөгөө рүү <b>солигдох үеийн</b> эффект. <b>Хөдөлгөөн</b> (Animations таб) нь слайд <b>доторх объект</b> (текст, зураг)-ыг хөдөлгөх эффект.',
+ q:'Карт бүр аль төрөлд хамаарах вэ?',
+ bins:['🔄 Шилжилт','✨ Хөдөлгөөн'],
+ items:[['Дараагийн слайд бүдгэрч гарч ирэх',0],['Гарчиг зүүн талаас нисч орж ирэх',1],['Слайд ном шиг эргэж солигдох',0],['Зураг товшиход томрох',1],['Transitions таб',0],['Animations таб',1]],
+ ans:'Шилжилт: бүдгэрч солигдох, ном шиг эргэх, Transitions таб. Хөдөлгөөн: гарчиг нисэх, зураг томрох, Animations таб'},
+{n:11,type:'mcq',pts:8,title:'Харагдацууд (Views)',
+ learn:'<b>Normal</b> — слайдаа засварлах үндсэн харагдац. <b>Slide Sorter</b> — бүх слайдыг жижгээр нэг дор харж, чирж дарааллыг нь солино. <b>Slide Show</b> — бүтэн дэлгэцээр үзүүлнэ. Эдгээрийг <b>View</b> табаас сонгоно.',
+ q:'Бүх слайдаа жижгээр нэг дор харж, дарааллыг нь чирж солих харагдац аль вэ?',
+ opts:['Normal','Slide Sorter','Slide Show','Notes Page'],a:1,ans:'Slide Sorter'},
+{n:12,type:'fill',pts:8,title:'Слайд шоу эхлүүлэх',
+ learn:'<b>F5</b> — танилцуулгыг эхний слайдаас эхлүүлнэ. <b>Shift + F5</b> — одоо байгаа слайдаас эхлүүлнэ. <b>Esc</b> — слайд шоунаас гарна. Дараагийн слайд руу <b>Space</b> эсвэл <b>→</b> товчоор шилжинэ.',
+ q:'Танилцуулгыг эхний слайдаас бүтэн дэлгэцээр эхлүүлэх товч:',before:'',accept:['f5'],
+ ans:'F5'},
+{n:13,type:'build',pts:10,title:'Том даалгавар: Өөрийн слайд',
+ learn:'Одоо чи өөрөө слайд зохионо! Сурсан дүрмүүдээ ашиглаарай: <b>гарчигтай</b>, <b>тод ялгаатай өнгө</b>, <b>24pt-ээс том фонт</b>, <b>6-аас ихгүй мөр</b>, <b>нэг фонт</b>.',
+ q:'Тохиргоогоо сонгоод "Шалгах" дар. Урьдчилан харах хэсэгт слайд чинь харагдана.',
+ ans:'Гарчигтай, ялгаатай өнгө (хар хөх+цагаан эсвэл цагаан+хар), 28 эсвэл 32pt, 3 эсвэл 5 мөр, нэг фонт'}
+];
+const QUIZ=[
+['Танилцуулгыг PDF болгон хадгалах цэс аль вэ?',['File → Export (PDF)','Insert → Picture','Design → Themes','View → Zoom'],0],
+['PowerPoint файлын өргөтгөл аль вэ?',['.docx','.pptx','.xlsx','.jpg'],1],
+['Слайд руу зураг оруулах таб аль вэ?',['Design','Review','Insert','View'],2],
+['Танилцуулгыг ОДОО байгаа слайдаас эхлүүлэх товчлол?',['Ctrl + S','F1','Alt + F4','Shift + F5'],3],
+['Слайдын текстийн зөвлөдөг хамгийн бага хэмжээ?',['24pt','8pt','12pt','14pt'],0],
+['Слайд шоунаас гарах товч аль вэ?',['Enter','Esc','Tab','Space'],1],
+['Хөдөлгөөн (анимэйшн) хэт олон хэрэглэвэл юу болох вэ?',['Илүү ойлгомжтой болно','Файлын хэмжээ багасна','Үзэгчийн анхаарал сарниулна','Слайд хурдан хийгдэнэ'],2],
+['Илтгэгч өөртөө зориулж тэмдэглэл бичих хэсэг?',['Ribbon','Status bar','Slide Sorter','Notes (Тэмдэглэл)'],3],
+['Слайдад хүснэгт оруулах зөв зам аль вэ?',['Insert → Table','Home → Font','Design → Variants','Transitions → Fade'],0],
+['Сайн танилцуулгын шинж аль вэ?',['Олон үг, жижиг фонт','Цөөн үг, тод зураг, нэгдмэл загвар','Слайд бүр өөр өнгө','Аль болох олон хөдөлгөөн'],1]
+];
+const LEVELS=[[130,'Аварга','🏆'],[100,'Мэргэжилтэн','⭐'],[50,'Судлаач','🔍'],[0,'Эхлэгч','🌱']];
+
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.tasks)return s}catch(e){}return{page:0,name:'',tasks:{},att:{},quiz:{},codeOK:false,date:''}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function taskPts(){return Object.values(S.tasks).reduce((s,t)=>s+t.pts,0)}
+function quizPts(){return Object.values(S.quiz).filter(q=>q.ok).length*4}
+function score(){return taskPts()+quizPts()}
+function level(p){return LEVELS.find(l=>p>=l[0])}
+function today(){const d=new Date();return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
+
+function updateTop(popIdx){
+  $('pg').textContent=(S.page+1)+' / '+TOTAL;
+  $('sc').textContent='⭐ '+score()+' / 146';
+  $('bar').style.width=((S.page+1)/TOTAL*100)+'%';
+  let h='';
+  for(let i=0;i<13;i++){
+    if(i===6)h+='<span class="gap"></span>';
+    const t=S.tasks[i+1];
+    h+='<span class="'+(t?(t.ok?'on':'miss'):'')+(popIdx===i?' pop':'')+'">'+(t?CODE[i]:'?')+'</span>';
+  }
+  $('code').innerHTML=h;
+}
+
+function canNext(){
+  const p=S.page;
+  if(p===0)return S.name.trim().length>0;
+  if(p>=2&&p<=14)return !!S.tasks[p-1];
+  if(p===16)return Object.keys(S.quiz).length===QUIZ.length;
+  return p<TOTAL-1;
+}
+function go(d){S.page=Math.max(0,Math.min(TOTAL-1,S.page+d));save();render();window.scrollTo(0,0)}
+$('prev').onclick=()=>go(-1);
+$('next').onclick=()=>{if(canNext())go(1)};
+function updNav(){
+  $('prev').style.visibility=S.page===0?'hidden':'visible';
+  $('next').style.visibility=S.page===TOTAL-1?'hidden':'visible';
+  $('next').disabled=!canNext();
+  $('next').textContent=S.page===0?'Эхлэх 🚀':S.page===16?'Дүн харах →':'Дараах →';
+}
+
+function render(popIdx){
+  updateTop(popIdx);
+  const p=S.page;
+  if(p===0)renderCover();
+  else if(p===1)renderGoals();
+  else if(p<=14)renderTask(TASKS[p-2]);
+  else if(p===15)renderReview();
+  else if(p===16)renderQuiz();
+  else renderResult();
+  updNav();
+}
+
+function renderCover(){
+  $('main').innerHTML=`<div class="card">
+  <div class="center"><span class="tag">Мэдээлэл зүй · 7-р анги</span></div>
+  <h1>Танилцуулга боловсруулах технологи</h1>
+  <p class="center" style="font-size:18px;color:var(--muted);margin:0">Нэг хичээл — нэг адал явдал</p>
+  <div class="tiles"><div class="tile"><b>18</b>хуудас<br><span>40 минут</span></div><div class="tile y"><b>13</b>даалгавар<br><span>+ 10 асуулттай сорил</span></div><div class="tile p"><b>146</b>оноо<br><span>түвшин, нууц үг, гэрчилгээ</span></div></div>
+  <div class="learn">🚀 Чи <b>Илтгэгчдийн академи</b>-д элсэх аялалд гарлаа! Даалгавар бүрийг давахад нууц үгийн нэг үсэг нээгдэнэ. 13 үсгээ цуглуулж, эцсийн сорилоо өгөөд <b>гэрчилгээгээ</b> аваарай.</div>
+  <label style="font-weight:700">Нэрээ бичээрэй:</label>
+  <input class="txt" id="nm" maxlength="40" placeholder="Жишээ нь: Тэмүүлэн" value="${esc(S.name)}" style="margin-top:6px">
+  <p class="center" style="margin-top:16px"><button class="link" onclick="openT()">👩‍🏫 Багшид</button></p></div>`;
+  const nm=$('nm');
+  nm.oninput=()=>{S.name=nm.value;save();updNav()};
+  nm.onkeydown=e=>{if(e.key==='Enter'&&canNext())go(1)};
+}
+
+function renderGoals(){
+  $('main').innerHTML=`<div class="card y"><span class="tag">Хичээлийн зорилго</span>
+  <h2>Сайн уу, ${esc(S.name)}! 👋</h2>
+  <p>Энэ хичээлээр чи:</p>
+  <ul class="list"><li>🎯 Танилцуулга гэж юу болох, ямар программаар хийдгийг мэднэ</li>
+  <li>🧩 Слайдын элемент, бүдүүвч, загвар, шилжилт, хөдөлгөөнийг ялгана</li>
+  <li>🎨 Сайн слайдын дүрмийг мөрдөж, өөрөө слайд зохионо</li></ul>
+  <div class="learn"><b>Оноо хэрхэн тооцох вэ?</b><br>• Эхний оролдлогоор зөв бол бүтэн оноо, хоёр дахь удаад зөв бол хагас оноо.<br>• Даалгавар 1–12: тус бүр 8 оноо, 13-р том даалгавар: 10 оноо.<br>• Эцсийн сорил: 10 асуулт × 4 оноо.<br>• Явц чинь автоматаар хадгалагдана.</div>
+  <p class="hint">Түвшин: 🌱 Эхлэгч (0–49) · 🔍 Судлаач (50–99) · ⭐ Мэргэжилтэн (100–129) · 🏆 Аварга (130–146)</p></div>`;
+}
+
+function renderTask(t){
+  const st=S.tasks[t.n];
+  let h=`<div class="card ${['p','','y'][t.n%3]}"><span class="tag">Даалгавар ${t.n} / 13 · ${t.pts} оноо</span>
+  <h2>${t.title}</h2><div class="learn">${t.learn}</div><h3 class="q">${t.q}</h3>`;
+  if(st){
+    h+=st.ok?`<div class="fb show ok">✅ Зөв! <b>+${st.pts} оноо</b>. Нууц үгийн <b>«${CODE[t.n-1]}»</b> үсэг нээгдлээ.<br>Хариулт: ${t.ans}</div>`
+            :`<div class="fb show bad">Энэ удаа оноо аваагүй ч нууц үгийн <b>«${CODE[t.n-1]}»</b> үсэг нээгдлээ.<br><b>Зөв хариулт:</b> ${t.ans}</div>`;
+    $('main').innerHTML=h+'</div>';return;
+  }
+  h+=`<div id="tb"></div><div class="fb" id="fb"></div><div class="row"><button class="btn y" id="chk">Шалгах</button><span class="hint" id="att">${(S.att[t.n]||0)?'2 дахь оролдлого · хагас оноо':''}</span></div></div>`;
+  $('main').innerHTML=h;
+  const check=B[t.type](t,$('tb'));
+  $('chk').onclick=()=>{
+    const r=check();
+    if(r===null){fb('bad','⚠️ Бүх хэсгийг бөглөж дуусгана уу.');return}
+    const ok=typeof r==='object'?r.ok:r, msg=typeof r==='object'?r.msg:'';
+    const a=S.att[t.n]||0;
+    if(ok)finish(t,a===0?t.pts:t.pts/2);
+    else{S.att[t.n]=a+1;save();
+      if(a+1>=2)finish(t,0);
+      else{fb('bad','❌ Буруу байна. '+msg+' Дахин нэг оролдоорой. Зөв хариулбал '+(t.pts/2)+' оноо авна.');$('att').textContent='2 дахь оролдлого · хагас оноо'}}
+  };
+}
+function fb(c,m){const f=$('fb');f.className='fb show '+c;f.innerHTML=m}
+function finish(t,pts){S.tasks[t.n]={pts,ok:pts>0};save();render(t.n-1)}
+
+const B={
+mcq(t,el){let sel=null;
+  const opts=t.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('');
+  el.innerHTML=t.grid?`<div class="grid2">${opts}</div>`:opts;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{el.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.i});
+  return()=>sel===null?null:sel===t.a},
+multi(t,el){const sel=new Set();
+  el.innerHTML='<p class="hint">Хэд хэдэн хариулт сонгож болно.</p>'+t.opts.map((o,i)=>`<button class="opt" data-i="${i}">☐ ${o}</button>`).join('');
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel.has(i)){sel.delete(i);b.classList.remove('sel');b.innerHTML='☐ '+t.opts[i]}else{sel.add(i);b.classList.add('sel');b.innerHTML='☑ '+t.opts[i]}});
+  return()=>{if(!sel.size)return null;const ok=sel.size===t.a.length&&t.a.every(i=>sel.has(i));
+    return{ok,msg:ok?'':'Зарим нь дутуу эсвэл илүү сонгогдсон байна.'}}},
+fill(t,el){el.innerHTML=`<div class="row" style="font-size:20px;font-weight:800">${t.before?t.before+' ':''}<input class="txt short" id="fi" autocomplete="off"></div>`;
+  return()=>{const v=$('fi').value.trim().toLowerCase().replace(/\s+/g,'');if(!v)return null;return t.accept.includes(v)}},
+tf(t,el){const ans={};
+  el.innerHTML=t.items.map((it,i)=>`<div class="tf"><span>${i+1}. ${it[0]}</span><span class="b"><button class="opt" data-i="${i}" data-v="1">✔ Үнэн</button><button class="opt" data-i="${i}" data-v="0">✘ Худал</button></span></div>`).join('');
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=b.dataset.i;el.querySelectorAll(`.opt[data-i="${i}"]`).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ans[i]=b.dataset.v==='1'});
+  return()=>{if(Object.keys(ans).length<t.items.length)return null;const w=t.items.filter((it,i)=>ans[i]!==it[1]).length;return{ok:w===0,msg:w?w+' өгүүлбэр буруу байна.':''}}},
+order(t,el){
+  el.innerHTML='<p class="hint">Таны дараалал (буцаах бол дээр нь дар):</p><div class="seq" id="seq"></div><p class="hint">Алхмууд:</p><div class="pool" id="pool"></div>';
+  const pool=$('pool'),seq=$('seq');
+  shuffle(t.items.map((x,i)=>i)).forEach(i=>{const c=document.createElement('div');c.className='chip';c.dataset.i=i;c.textContent=t.items[i];c.style.cursor='pointer';
+    c.onclick=()=>{(c.parentNode===pool?seq:pool).appendChild(c)};pool.appendChild(c)});
+  return()=>{if(pool.children.length)return null;const o=[...seq.children].map(c=>+c.dataset.i);return o.every((v,i)=>v===i)}},
+cat(t,el){let sel=null;
+  el.innerHTML='<div class="pool" id="pool"></div><div class="bins">'+t.bins.map((b,i)=>`<div class="bin b${i}" data-b="${i}"><h4>${b}</h4></div>`).join('')+'</div>';
+  const pool=$('pool');
+  const zones=[pool,...el.querySelectorAll('.bin')];
+  zones.forEach(z=>z.addEventListener('click',e=>{if(e.target.closest('.chip'))return;if(sel){z.appendChild(sel);sel.classList.remove('sel');sel=null}}));
+  shuffle(t.items.map((x,i)=>i)).forEach(i=>{const c=document.createElement('div');c.className='chip';c.dataset.i=i;c.textContent=t.items[i][0];pool.appendChild(c);
+    drag(c,z=>{z.appendChild(c);if(sel){sel.classList.remove('sel');sel=null}},()=>{if(sel===c){c.classList.remove('sel');sel=null}else{if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel')}})});
+  return()=>{if(pool.querySelector('.chip'))return null;let w=0;el.querySelectorAll('.bin .chip').forEach(c=>{if(+c.closest('.bin').dataset.b!==t.items[c.dataset.i][1])w++});return{ok:w===0,msg:w?w+' карт буруу хайрцагт байна.':''}}},
+match(t,el){const cols=['#4fb3ff','#f5b93a','#ff6fb0','#3ddc97','#b388ff'];const pair={};let L=null;
+  const R=shuffle(t.pairs.map((p,i)=>i));
+  el.innerHTML='<div class="match grid2" style="grid-template-columns:1fr 1.4fr"><div class="mcol" id="ml"></div><div class="mcol" id="mr"></div></div>';
+  t.pairs.forEach((p,i)=>{$('ml').insertAdjacentHTML('beforeend',`<div class="chip" data-l="${i}">${p[0]}</div>`)});
+  R.forEach(i=>{$('mr').insertAdjacentHTML('beforeend',`<div class="chip" data-r="${i}">${t.pairs[i][1]}</div>`)});
+  function paint(){const used=Object.keys(pair);
+    el.querySelectorAll('[data-l]').forEach(c=>{const l=c.dataset.l;const k=used.indexOf(l);c.style.borderColor=k>-1?cols[k]:'';c.classList.toggle('sel',L===l)});
+    el.querySelectorAll('[data-r]').forEach(c=>{const l=used.find(x=>pair[x]===c.dataset.r);c.style.borderColor=l!==undefined?cols[used.indexOf(l)]:''})}
+  el.querySelectorAll('[data-l]').forEach(c=>c.onclick=()=>{const l=c.dataset.l;if(pair[l]!==undefined){delete pair[l];L=null}else L=(L===l?null:l);paint()});
+  el.querySelectorAll('[data-r]').forEach(c=>c.onclick=()=>{const r=c.dataset.r;const ex=Object.keys(pair).find(x=>pair[x]===r);if(ex!==undefined)delete pair[ex];if(L!==null){pair[L]=r;L=null}paint()});
+  return()=>{if(Object.keys(pair).length<t.pairs.length)return null;const w=Object.keys(pair).filter(l=>pair[l]!==l).length;return{ok:w===0,msg:w?w+' хос буруу байна.':''}}},
+build(t,el){
+  const C=[['Хар хөх + цагаан','#0b1a4a','#ffffff',1],['Цагаан + шар','#ffffff','#ffe44d',0],['Улаан + ногоон','#e53935','#2e7d32',0],['Цагаан + хар','#ffffff','#111111',1]];
+  const SZ=[12,18,28,32],LN=[3,5,9],FN=[['Нэг фонт',1],['Мөр бүр өөр фонт',0]];
+  const BUL=['Слайд бүрт нэг санаа','Том, тод фонт','Ялгаатай өнгө','Цөөн үг','Тохирох зураг','Нэгдмэл загвар','Хөдөлгөөн бага','Давтаж бэлдэх','Цагаа барих'];
+  const FF=['Georgia,serif','"Courier New",monospace','Impact,sans-serif','cursive','"Times New Roman",serif','Verdana,sans-serif','fantasy','Arial,sans-serif','monospace'];
+  const v={c:null,s:null,l:null,f:null};
+  const pills=(k,arr,lab)=>`<div class="ctrl"><label>${lab}</label><div class="pills">${arr.map((a,i)=>`<button class="opt" data-k="${k}" data-i="${i}">${Array.isArray(a)?a[0]:a+(k==='s'?'pt':' мөр')}</button>`).join('')}</div></div>`;
+  el.innerHTML=`<div class="ctrl"><label>1. Гарчиг</label><input class="txt" id="bt" maxlength="40" placeholder="Жишээ нь: Сайн слайдын нууц"></div>
+  ${pills('c',C,'2. Өнгөний хослол (дэвсгэр + текст)')}${pills('s',SZ,'3. Текстийн хэмжээ')}${pills('l',LN,'4. Мөрийн тоо')}${pills('f',FN,'5. Фонт')}
+  <label style="font-weight:700">👀 Урьдчилан харах</label><div class="prev" id="pv"></div>`;
+  function draw(){const c=C[v.c??0],sz=SZ[v.s??1],n=LN[v.l??1],f=v.f===1;
+    const pv=$('pv');pv.style.background=c[1];pv.style.color=c[2];
+    pv.innerHTML=`<h5>${esc($('bt').value||'Гарчиг')}</h5><ul style="font-size:${(sz/7.2).toFixed(2)}cqw">${BUL.slice(0,n).map((b,i)=>`<li style="font-family:${f?FF[i]:'inherit'}">${b}</li>`).join('')}</ul>`}
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;el.querySelectorAll(`.opt[data-k="${k}"]`).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');v[k]=+b.dataset.i;draw()});
+  $('bt').oninput=draw;draw();
+  return()=>{if(!$('bt').value.trim()||v.c===null||v.s===null||v.l===null||v.f===null)return null;
+    const bad=[];if(!C[v.c][3])bad.push('өнгө ялгаагүй');if(SZ[v.s]<24)bad.push('фонт жижиг');if(LN[v.l]>6)bad.push('мөр хэт олон');if(!FN[v.f][1])bad.push('олон фонт');
+    return{ok:!bad.length,msg:bad.length?'Алдаа: '+bad.join(', ')+'.':''}}}
+};
+
+function drag(chip,onDrop,onTap){let sx=null,sy,dr=false;
+  chip.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;dr=false;try{chip.setPointerCapture(e.pointerId)}catch(_){}});
+  chip.addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!dr&&Math.hypot(dx,dy)>6){dr=true;chip.classList.add('drag')}if(dr)chip.style.transform=`translate(${dx}px,${dy}px)`});
+  chip.addEventListener('pointerup',e=>{if(sx===null)return;sx=null;
+    if(dr){chip.style.transform='';chip.classList.remove('drag');chip.style.visibility='hidden';const t=document.elementFromPoint(e.clientX,e.clientY);chip.style.visibility='';const z=t&&t.closest('.bin,.pool');if(z)onDrop(z)}else onTap()});
+  chip.addEventListener('pointercancel',()=>{sx=null;chip.style.transform='';chip.classList.remove('drag')});
+}
+
+function renderReview(){
+  $('main').innerHTML=`<div class="card p"><span class="tag">Давталт</span><h2>Гол санаанууд 📌</h2>
+  <ul class="list">
+  <li><b>Танилцуулга</b> — мэдээллийг слайдаар үзэгчдэд хүргэх баримт бичиг.</li>
+  <li><b>Программ:</b> PowerPoint, Google Slides, Impress, Keynote.</li>
+  <li><b>Insert</b> табаас зураг, хүснэгт, график, видео оруулна.</li>
+  <li><b>Layout</b> — байрлал, <b>Theme</b> — нийт загвар (Design таб).</li>
+  <li><b>Шилжилт</b> — слайд солигдох эффект, <b>Хөдөлгөөн</b> — объектын эффект.</li>
+  <li><b>6 × 6 дүрэм</b>, 24pt+ фонт, тод ялгаатай өнгө, нэг фонт.</li>
+  <li><b>Ctrl + M</b> шинэ слайд · <b>F5</b> эхнээс · <b>Shift + F5</b> одооноос · <b>Esc</b> гарах.</li>
+  <li><b>Slide Sorter</b> — слайдын дарааллыг солих харагдац.</li></ul>
+  <div class="learn">Одоо <b>${taskPts()} / 106</b> оноотой байна. Дараагийн хуудсанд 10 асуулттай эцсийн сорил байна. Асуулт бүрт <b>ганц удаа</b> хариулна. Амжилт! 💪</div></div>`;
+}
+
+function renderQuiz(){
+  let h=`<div class="card"><span class="tag">Эцсийн сорил · 10 × 4 оноо</span><h2>Сорил 📝</h2><p class="hint">Хариултаа сайн бодоод сонго. Сонгосны дараа өөрчлөх боломжгүй.</p>`;
+  QUIZ.forEach((q,i)=>{const a=S.quiz[i];
+    h+=`<div class="qz"><p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>{let c='';if(a){if(j===q[2])c='ok';else if(j===a.c)c='bad'}
+      return `<button class="opt ${c}" data-q="${i}" data-j="${j}" ${a?'disabled':''}>${o}</button>`}).join('')+'</div>'});
+  h+=`<p class="center" style="margin-top:14px">Хариулсан: <b id="qa">${Object.keys(S.quiz).length}</b> / 10</p></div>`;
+  $('main').innerHTML=h;
+  $('main').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.j;if(S.quiz[i])return;
+    S.quiz[i]={c:j,ok:j===QUIZ[i][2]};save();
+    b.parentNode.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const k=+x.dataset.j;if(k===QUIZ[i][2])x.classList.add('ok');else if(k===j)x.classList.add('bad')});
+    $('qa').textContent=Object.keys(S.quiz).length;updateTop();updNav()});
+}
+
+function renderResult(){
+  const p=score(),L=level(p);if(!S.date){S.date=today();save()}
+  $('main').innerHTML=`<div class="card y center"><span class="tag">Дүн</span>
+  <h2>${esc(S.name)}, баяр хүргэе! 🎉</h2><div class="big">${p}</div><p style="color:var(--muted);margin:4px 0">146 онооноос</p>
+  <p style="font-size:24px;font-weight:900;margin:10px 0">${L[2]} ${L[1]}</p>
+  <div class="tiles"><div class="tile"><b>${taskPts()}</b>/106<br><span>Даалгавар</span></div><div class="tile y"><b>${quizPts()}</b>/40<br><span>Сорил</span></div><div class="tile p"><b>${Object.values(S.tasks).filter(t=>t.ok).length}</b>/13<br><span>Зөв даалгавар</span></div></div>
+  <div class="learn" style="text-align:left">🔐 <b>Нууц үг:</b> Дээд талд цуглуулсан 13 үсгээ дарааллаар нь бичээд гэрчилгээгээ нээгээрэй.</div>
+  <input class="txt" id="cd" placeholder="Нууц үгээ бичнэ үү" style="text-align:center;font-weight:800;letter-spacing:2px" value="${S.codeOK?'ШИЛДЭГ ИЛТГЭГЧ':''}">
+  <div class="fb" id="fb"></div>
+  <div class="row" style="justify-content:center"><button class="btn p" id="cdb">🔓 Нээх</button></div>
+  <div id="cert"><div class="certbox"><div style="font-size:40px">🏅</div><h2>ГЭРЧИЛГЭЭ</h2><p>Энэхүү гэрчилгээг</p><div class="nm">${esc(S.name)}</div>
+  <p>"Танилцуулга боловсруулах технологи" хичээлийг амжилттай судалж,<br><b>146 онооноос ${p}</b> оноо авч <b>${L[2]} ${L[1]}</b> түвшинд хүрсэн тул<br><b style="font-size:20px">ШИЛДЭГ ИЛТГЭГЧ</b> цолоор шагнав.</p>
+  <p style="margin-top:18px">Мэдээлэл зүй · 7-р анги · ${S.date}</p></div>
+  <div class="row" style="justify-content:center"><button class="btn y" onclick="window.print()">🖨 Хэвлэх / PDF</button></div></div>
+  <div class="row" style="justify-content:center;margin-top:22px"><button class="btn ghost" id="rs">↺ Дахин эхлэх</button><button class="link" onclick="openT()">👩‍🏫 Багшид</button></div></div>`;
+  const show=()=>{$('cert').style.display='block'};
+  if(S.codeOK)show();
+  $('cdb').onclick=()=>{const v=$('cd').value.toUpperCase().replace(/\s+/g,'');
+    if(v===CODE){S.codeOK=true;save();fb('ok','✅ Нууц үг зөв! Гэрчилгээ чинь нээгдлээ.');show()}else fb('bad','❌ Нууц үг буруу байна. Дээд талын үсгүүдийг дахин харна уу.')};
+  let conf=false;$('rs').onclick=()=>{if(!conf){conf=true;$('rs').textContent='Баталгаажуулах бол дахин дар';return}
+    try{localStorage.removeItem(KEY)}catch(e){}S={page:0,name:'',tasks:{},att:{},quiz:{},codeOK:false,date:''};render();window.scrollTo(0,0)};
+}
+
+function openT(){$('tmodal').classList.add('show')}
+$('tclose').onclick=()=>$('tmodal').classList.remove('show');
+$('pinok').onclick=()=>{if($('pin').value!=='2026'){$('pin').value='';$('pin').placeholder='Буруу';return}
+  $('tbody').innerHTML=`<p class="hint">ПИН: 2026 · Нууц үг: <b>ШИЛДЭГ ИЛТГЭГЧ</b></p><h3>Даалгаврын хариулт</h3><ol>${TASKS.map(t=>`<li><b>${t.title}:</b> ${t.ans}</li>`).join('')}</ol>
+  <h3>Сорилын хариулт</h3><ol>${QUIZ.map(q=>`<li>${q[1][q[2]]}</li>`).join('')}</ol><button class="btn ghost" onclick="document.getElementById('tmodal').classList.remove('show')">Хаах</button>`};
+$('tmodal').onclick=e=>{if(e.target.id==='tmodal')$('tmodal').classList.remove('show')};
+
+render();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
